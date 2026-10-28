@@ -257,14 +257,31 @@ fixtures = [
     {
         "dt": "Custom Field",
         "filters": [
-            ["dt", "=", "Employee"]
+            ["dt", "in", ["Employee", "Salary Structure Assignment", "Payroll Entry"]]
         ]
     },
     {
-	"dt":"Property Setter",
-	"filters":[
-	["doc_type", "=", "Employee"]
-       ]
+        "dt": "Property Setter",
+        "filters": [
+            ["doc_type", "in", ["Employee", "Salary Structure Assignment", "Payroll Entry", "Workspace"]]
+        ]
+    },
+    {
+        "dt": "Custom DocPerm",
+        "filters": [
+            ["parent", "in", ["Salary Structure Assignment", "Payroll Entry", "Employee"]]
+        ]
+    },
+    {
+        "dt": "Client Script",
+        "filters": [
+            ["dt", "in", ["Employee", "Salary Structure Assignment"]]
+        ]
+    },
+    {
+        "dt": "Custom HTML Block",
+        "filters": [
+            ["name", "=", "Anbesa Slogan Hero Banner"]
+        ]
     }
 ]
-

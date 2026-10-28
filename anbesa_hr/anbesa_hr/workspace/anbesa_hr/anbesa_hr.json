@@ -1,8 +1,13 @@
 {
  "charts": [],
- "content": "[{\"id\":\"DKlqRyU-_o\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Anbesa HR</span>\",\"col\":12}},{\"id\":\"huONiYs4Wp\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Application\",\"col\":3}},{\"id\":\"gQhONATWdn\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Certification\",\"col\":4}},{\"id\":\"ujgGapZHot\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee\",\"col\":3}},{\"id\":\"UxfRtHRyvr\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Salary Slip\",\"col\":3}}]",
+ "content": "[{\"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Anbesa Slogan Hero Banner\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Master\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Scales (Grade/Step)\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Month-End Payroll\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Slips\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Maker-Checker Assignments\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Applications\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\" style=\\\"color:#111;\\\"><b>Banking Operations &amp; HR Masters</b></span>\", \"col\": 12}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Personnel Master & Dossier\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Banking Scales & Payroll Engine\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Branch Network & Structure\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Leaves & Bank Calendar\", \"col\": 6}}]",
  "creation": "2026-10-03 09:42:47.624045",
- "custom_blocks": [],
+ "custom_blocks": [
+  {
+   "custom_block_name": "Anbesa Slogan Hero Banner",
+   "label": "Anbesa Slogan Hero Banner"
+  }
+ ],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
@@ -11,8 +16,185 @@
  "indicator_color": "green",
  "is_hidden": 0,
  "label": "Anbesa HR",
- "links": [],
- "modified": "2026-10-04 14:48:56.011999",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Personnel Master & Dossier",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee Registry (\u12e8\u1230\u122b\u1270\u129b \u121b\u1205\u12f0\u122d)",
+   "link_count": 0,
+   "link_to": "Employee",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ethiopian Regions",
+   "link_count": 0,
+   "link_to": "Ethiopian Region",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Zones & Sub-Cities",
+   "link_count": 0,
+   "link_to": "Zone or Subcity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Banking Scales & Payroll Engine",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pay Scale Matrix (Grade I-VI)",
+   "link_count": 0,
+   "link_to": "Salary Scale",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Salary Structures (Operations / Exec)",
+   "link_count": 0,
+   "link_to": "Salary Structure",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Salary Assignments (Two-Man Rule)",
+   "link_count": 0,
+   "link_to": "Salary Structure Assignment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payroll Runs",
+   "link_count": 0,
+   "link_to": "Payroll Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Salary Slips",
+   "link_count": 0,
+   "link_to": "Salary Slip",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Branch Network & Structure",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Nationwide Branches",
+   "link_count": 0,
+   "link_to": "Branch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Directorates & Departments",
+   "link_count": 0,
+   "link_to": "Department",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Designations & Roles",
+   "link_count": 0,
+   "link_to": "Designation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leaves & Bank Calendar",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Requests",
+   "link_count": 0,
+   "link_to": "Leave Application",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Allocations",
+   "link_count": 0,
+   "link_to": "Leave Allocation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bank Holiday Lists",
+   "link_count": 0,
+   "link_to": "Holiday List",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-10-21 19:08:53.888592",
  "modified_by": "Administrator",
  "module": "anbesa_hr",
  "name": "Anbesa HR",
@@ -27,46 +209,54 @@
   },
   {
    "role": "HR Manager"
+  },
+  {
+   "role": "System Manager"
   }
  ],
- "sequence_id": 33.0,
+ "sequence_id": 0.5,
  "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Employee Master",
+   "link_to": "Employee",
+   "stats_filter": "[[\"Employee\", \"status\", \"=\", \"Active\"]]",
+   "type": "DocType"
+  },
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "Leave Application",
-   "link_to": "Leave Application",
-   "stats_filter": "[]",
+   "label": "Salary Scales (Grade/Step)",
+   "link_to": "Salary Scale",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Month-End Payroll",
+   "link_to": "Payroll Entry",
    "type": "DocType"
   },
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Salary Slip",
+   "label": "Salary Slips",
    "link_to": "Salary Slip",
-   "stats_filter": "[]",
    "type": "DocType"
   },
   {
-   "color": "Grey",
+   "color": "Purple",
    "doc_view": "List",
-   "label": "Employee",
-   "link_to": "Employee",
-   "stats_filter": "[]",
+   "label": "Maker-Checker Assignments",
+   "link_to": "Salary Structure Assignment",
    "type": "DocType"
   },
   {
-   "color": "Grey",
+   "color": "Cyan",
    "doc_view": "List",
-   "label": "Employee Certification",
-   "link_to": "Employee Certification",
-   "stats_filter": "[]",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "List",
-   "label": "Ethiopian Region",
-   "link_to": "Ethiopian Region",
+   "label": "Leave Applications",
+   "link_to": "Leave Application",
    "type": "DocType"
   }
  ],
