@@ -1,78 +1,54 @@
-import os
-import json
-import frappe
+import os, json, frappe
 
-def bootstrap_anbesa_bank():
-    """
-    Automated Enterprise Configuration for Lion International Bank (Anbesa Bank).
-    Runs automatically after every `bench migrate`.
-    Idempotent, robust, and safe for team collaboration across dev, UAT, and prod.
-    """
-    try:
-        # 1. Ensure Hero Banner Custom HTML Block is loaded
-        _ensure_hero_banner()
-
-        # 2. Ensure 'Anbesa HR' Workspace is published, prioritized, and formatted
-        _ensure_anbesa_workspace()
-
-        # 3. Configure Administrator Default Workspace & Pin to Sidebar
-        _configure_workspace_and_sidebar()
-
-        frappe.db.commit()
-        frappe.clear_cache()
-        print("✓ [Anbesa Bank] Automated workspace and defaults successfully configured.")
-    except Exception as e:
-        frappe.log_error(f"Error in bootstrap_anbesa_bank: {str(e)}", "Anbesa Bootstrap")
-        print(f"⚠ [Anbesa Bank] Bootstrap warning: {e}")
-
-def _ensure_hero_banner():
+def load_customizations():
+    # 1. Ensure Hero Banner exists
     banner_name = "Anbesa Slogan Hero Banner"
-    fixtures_path = frappe.get_app_path("anbesa_hr", "fixtures", "custom_html_block.json")
-    if os.path.exists(fixtures_path):
-        with open(fixtures_path, "r", encoding="utf-8") as f:
-            blocks = json.load(f)
-            for b in blocks:
-                name = b.get("name", banner_name)
-                if not frappe.db.exists("Custom HTML Block", name):
-                    doc = frappe.get_doc(b)
-                    doc.insert(ignore_permissions=True)
-                else:
-                    # Sync HTML content from fixtures
-                    frappe.db.set_value("Custom HTML Block", name, "html", b.get("html"))
+    banner_path = os.path.expanduser("~/fixtures/custom_html_block.json")
+    if os.path.exists(banner_path):
+        with open(banner_path) as f:
+            for b in json.load(f):
+                if frappe.db.exists("Custom HTML Block", b.get("name")):
+                    frappe.delete_doc("Custom HTML Block", b.get("name"), ignore_permissions=True)
+                frappe.get_doc(b).insert(ignore_permissions=True)
+        print("✓ Hero Banner HTML block registered")
 
-def _ensure_anbesa_workspace():
-    banner_name = "Anbesa Slogan Hero Banner"
-    if frappe.db.exists("Workspace", "Anbesa HR"):
-        ws = frappe.get_doc("Workspace", "Anbesa HR")
-        ws.public = 1
-        ws.is_hidden = 0
-        ws.sequence_id = 0.1
-        ws.title = "Anbesa HR"
+    # 2. Build Workspace with embedded banner at the top
+    ws_path = os.path.expanduser("~/anbesa_hr.json")
+    if os.path.exists(ws_path):
+        with open(ws_path) as f:
+            ws = json.load(f)
         
-        # Ensure Hero Banner is the first block in content
-        try:
-            content_blocks = json.loads(ws.content or "[]")
-            if not any(b.get("data", {}).get("custom_block_name") == banner_name for b in content_blocks):
-                content_blocks.insert(0, {
-                    "type": "custom_block",
-                    "data": {"custom_block_name": banner_name, "col": 12}
-                })
-                ws.content = json.dumps(content_blocks)
-                ws.custom_blocks = [{"custom_block_name": banner_name}]
-        except Exception:
-            pass
+        ws["type"] = "Workspace"
+        ws["public"] = 1
+        ws["sequence_id"] = 0.1
+        ws["is_hidden"] = 0
+        ws["module"] = "HR"
+        ws["title"] = "Anbesa HR"
 
-        ws.save(ignore_permissions=True)
+        # Embed the Hero Banner block at the very top of the layout
+        content_blocks = json.loads(ws.get("content", "[]"))
+        # Add banner block if not already first
+        if not any(b.get("data", {}).get("custom_block_name") == banner_name for b in content_blocks):
+            banner_block = {
+                "type": "custom_block",
+                "data": {"custom_block_name": banner_name, "col": 12}
+            }
+            content_blocks.insert(0, banner_block)
+        
+        ws["content"] = json.dumps(content_blocks)
+        ws["custom_blocks"] = [{"custom_block_name": banner_name}]
 
-def _configure_workspace_and_sidebar():
-    # Set Administrator default workspace
-    if frappe.db.exists("User", "Administrator"):
-        frappe.db.set_value("User", "Administrator", "default_workspace", "Anbesa HR", update_modified=False)
+        # Keep valid links and shortcuts
+        if "links" in ws:
+            ws["links"] = [l for l in ws["links"] if not l.get("link_to") or frappe.db.exists("DocType", l["link_to"])]
+        if "shortcuts" in ws:
+            ws["shortcuts"] = [s for s in ws["shortcuts"] if not s.get("link_to") or frappe.db.exists("DocType", s["link_to"])]
 
-    # In Frappe v16, invoke workspace add_to_sidebar to register it
-    try:
-        from frappe.desk.doctype.workspace.workspace import add_to_sidebar
-        ws_doc = frappe.get_doc("Workspace", "Anbesa HR")
-        add_to_sidebar(ws_doc)
-    except Exception:
-        pass
+        if frappe.db.exists("Workspace", "Anbesa HR"):
+            frappe.delete_doc("Workspace", "Anbesa HR", ignore_permissions=True)
+            
+        frappe.get_doc(ws).insert(ignore_permissions=True)
+        print("✓ Anbesa HR Workspace created with banner embedded")
+
+    frappe.db.commit()
+    print("\n🎉 DONE!")

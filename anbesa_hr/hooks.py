@@ -84,8 +84,6 @@ app_license = "mit"
 
 # before_install = "anbesa_hr.install.before_install"
 # after_install = "anbesa_hr.install.after_install"
-after_migrate = "anbesa_hr.setup.bootstrap_anbesa_bank"
-
 
 # Uninstallation
 # ------------
@@ -256,26 +254,6 @@ after_migrate = "anbesa_hr.setup.bootstrap_anbesa_bank"
 # ignore_translatable_strings_from = []
 
 fixtures = [
-     # 1. Export our custom Anbesa Salary Components
-    {
-        "dt": "Salary Component",
-        "filters": [
-            ["name", "in", [
-                "Fuel Gross Entitlement",
-                "Fuel Non-Taxable", 
-                "Fuel Taxable Remuneration",
-                "Cash Indemnity S/A",
-                "Staff Pension (7%)"
-            ]]
-        ]
-    },
-    # 2. Export our Master Bank Salary Structure
-    {
-        "dt": "Salary Structure",
-        "filters": [
-            ["name", "=", "Anbesa Bank Standard Structure"]
-        ]
-    },
     {
         "dt": "Custom Field",
         "filters": [
