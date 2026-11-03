@@ -259,8 +259,11 @@ fixtures = [
     # 1. Automatically export ALL Salary Components (no manual name filters!)
     "Salary Component",
 
-    # 2. Automatically export ALL Salary Structures (no manual name filters!)
-    "Salary Structure",
+    # 2. Automatically export active/submitted Salary Structures only (never cancelled docstatus: 2)
+    {
+        "dt": "Salary Structure",
+        "filters": [["docstatus", "!=", 2]],
+    },
 
     # 3. Custom Fields added via Customize Form
     {
