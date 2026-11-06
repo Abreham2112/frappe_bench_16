@@ -1,0 +1,13 @@
+[
+ {
+  "company": "Anbesa Bank",
+  "docstatus": 0,
+  "doctype": "Leave Period",
+  "from_date": "2026-01-01",
+  "is_active": 1,
+  "modified": "2026-10-28 15:36:22.503203",
+  "name": "HR-LPR-2026-00001",
+  "optional_holiday_list": "Ethiopian Bank Holidays 2026",
+  "to_date": "2026-12-31"
+ }
+]

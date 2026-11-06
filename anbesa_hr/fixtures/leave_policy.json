@@ -1,0 +1,40 @@
+[
+ {
+  "amended_from": null,
+  "docstatus": 1,
+  "doctype": "Leave Policy",
+  "leave_policy_details": [
+   {
+    "annual_allocation": 30.0,
+    "leave_type": "Forced Leave"
+   },
+   {
+    "annual_allocation": 40.0,
+    "leave_type": "Annual leave"
+   },
+   {
+    "annual_allocation": 3.0,
+    "leave_type": "Marriage leave"
+   },
+   {
+    "annual_allocation": 120.0,
+    "leave_type": "Maternity Leave"
+   },
+   {
+    "annual_allocation": 3.0,
+    "leave_type": "Mourning Leave"
+   },
+   {
+    "annual_allocation": 3.0,
+    "leave_type": "Paternity Leave"
+   },
+   {
+    "annual_allocation": 180.0,
+    "leave_type": "Sick Leave"
+   }
+  ],
+  "modified": "2026-11-02 08:36:19.447204",
+  "name": "HR-LPOL-2026-00005",
+  "title": "Employee Leave Policy"
+ }
+]

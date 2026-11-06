@@ -334,4 +334,13 @@ fixtures = [
             ["name", "in", ["Employee Self Service", "Manager Self Service"]]
         ]
     },
+    # Custom fields / UI changes
+    {"dt": "Custom Field", "filters": [["dt", "in", ["Leave Application", "Leave Allocation", "Leave Policy"]]]},
+    {"dt": "Property Setter", "filters": [["doc_type", "in", ["Leave Application", "Leave Allocation"]]]},
+    
+    # Leave Master / Setup Data
+    "Leave Type",
+    "Leave Period",
+    "Leave Policy",
+    "Holiday List"
 ]
