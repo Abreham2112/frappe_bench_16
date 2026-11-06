@@ -311,6 +311,12 @@ fixtures = [
         ]
     },
     {
+        "dt": "Role",
+        "filters": [
+            ["name", "in", ["Employee Self Service"]]
+        ]
+    },
+    {
         "dt": "Role Profile",
         "filters": [
             ["name", "in", ["ESS Profile", "MSS Profile", "HR Profile"]]

@@ -30,6 +30,16 @@ def sync_user_module_profile(doc, method=None):
             target_module_profile = ROLE_TO_MODULE_PROFILE_MAP[rp]
             break
 
+    # Fallback: If roles were assigned directly without a Role Profile
+    if not target_module_profile and getattr(doc, "roles", None):
+        user_roles = [r.role for r in doc.roles if getattr(r, "role", None)]
+        if "HR Manager" in user_roles or "HR User" in user_roles:
+            target_module_profile = "HR Module Profile"
+        elif "Leave Approver" in user_roles or "Expense Approver" in user_roles:
+            target_module_profile = "MSS Module Profile"
+        elif "Employee" in user_roles and len(user_roles) <= 3:
+            target_module_profile = "ESS Module Profile"
+
     # 3. Apply the module profile and copy blocked modules
     if target_module_profile:
         doc.module_profile = target_module_profile

@@ -4,21 +4,68 @@ const ROLE_TO_MODULE_PROFILE_MAP = {
 	"HR Profile": "HR Module Profile",
 };
 
+function auto_sync_module_profile(frm) {
+	let assigned_profiles = [];
+	if (frm.doc.role_profile_name) {
+		assigned_profiles.push(frm.doc.role_profile_name);
+	}
+	if (frm.doc.role_profiles) {
+		frm.doc.role_profiles.forEach((r) => {
+			if (r.role_profile) assigned_profiles.push(r.role_profile);
+		});
+	}
+
+	let target = null;
+	for (let rp of assigned_profiles) {
+		if (ROLE_TO_MODULE_PROFILE_MAP[rp]) {
+			target = ROLE_TO_MODULE_PROFILE_MAP[rp];
+			break;
+		}
+	}
+
+	// Fallback: If roles were assigned directly without a Role Profile
+	if (!target && frm.doc.roles) {
+		let user_roles = frm.doc.roles.map((r) => r.role);
+		if (user_roles.includes("HR Manager") || user_roles.includes("HR User")) {
+			target = "HR Module Profile";
+		} else if (user_roles.includes("Leave Approver") || user_roles.includes("Expense Approver")) {
+			target = "MSS Module Profile";
+		} else if (user_roles.includes("Employee")) {
+			target = "ESS Module Profile";
+		}
+	}
+
+	if (target && frm.doc.module_profile !== target) {
+		frm.set_value("module_profile", target).then(() => {
+			frm.trigger("module_profile");
+		});
+	} else if (!target && !assigned_profiles.length && frm.doc.module_profile) {
+		frm.set_value("module_profile", "").then(() => {
+			frm.set_value("block_modules", []);
+			if (frm.module_editor) {
+				frm.module_editor.show();
+			}
+		});
+	}
+}
+
 frappe.ui.form.on("User", {
 	role_profile_name: function (frm) {
-		const target_module_profile = ROLE_TO_MODULE_PROFILE_MAP[frm.doc.role_profile_name];
+		auto_sync_module_profile(frm);
+	},
+	role_profiles: function (frm) {
+		auto_sync_module_profile(frm);
+	},
+	validate: function (frm) {
+		auto_sync_module_profile(frm);
+	},
+});
 
-		if (target_module_profile) {
-			frm.set_value("module_profile", target_module_profile).then(() => {
-				frm.trigger("module_profile"); // Auto-fetches and checks/unchecks the checkboxes live
-			});
-		} else if (!frm.doc.role_profile_name) {
-			frm.set_value("module_profile", "").then(() => {
-				frm.set_value("block_modules", []);
-				if (frm.module_editor) {
-					frm.module_editor.show();
-				}
-			});
-		}
+frappe.ui.form.on("User Role Profile", {
+	role_profiles_add: function (frm) {
+		auto_sync_module_profile(frm);
+	},
+	role_profiles_remove: function (frm) {
+		auto_sync_module_profile(frm);
 	},
 });
