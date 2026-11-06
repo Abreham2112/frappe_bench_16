@@ -1,0 +1,70 @@
+[
+ {
+  "app": "anbesa_hr",
+  "charts": [],
+  "content": "[{\"id\":\"hero_banner_01\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Anbesa Slogan Hero Banner\",\"col\":12}},{\"id\":\"header_actions\",\"type\":\"header\",\"data\":{\"text\":\"Self Service Quick Actions\",\"level\":4,\"col\":12}},{\"id\":\"sc_leave\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Apply for Leave\",\"col\":3}},{\"id\":\"sc_payslips\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"My Payslips\",\"col\":3}},{\"id\":\"sc_attendance\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"My Attendance\",\"col\":3}},{\"id\":\"sc_expenses\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Expense Claims\",\"col\":3}},{\"id\":\"header_records\",\"type\":\"header\",\"data\":{\"text\":\"My Recent Activity\",\"level\":4,\"col\":12}},{\"id\":\"ql_leaves\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"My Leave Applications\",\"col\":12}}]",
+  "custom_blocks": [
+   {
+    "custom_block_name": "Anbesa Slogan Hero Banner",
+    "label": "Anbesa Slogan Hero Banner"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "user",
+  "indicator_color": "yellow",
+  "is_hidden": 0,
+  "label": "Employee Self Service",
+  "links": [],
+  "module": "anbesa_hr",
+  "name": "Employee Self Service",
+  "number_cards": [],
+  "public": 1,
+  "quick_lists": [
+   {
+    "document_type": "Leave Application",
+    "label": "My Leave Applications"
+   }
+  ],
+  "roles": [
+   {
+    "role": "Employee"
+   }
+  ],
+  "sequence_id": 1.0,
+  "shortcuts": [
+   {
+    "color": "#28a745",
+    "doc_view": "New",
+    "label": "Apply for Leave",
+    "link_to": "Leave Application",
+    "type": "DocType"
+   },
+   {
+    "color": "#007bff",
+    "doc_view": "List",
+    "label": "My Payslips",
+    "link_to": "Salary Slip",
+    "type": "DocType"
+   },
+   {
+    "color": "#ffc107",
+    "doc_view": "List",
+    "label": "My Attendance",
+    "link_to": "Attendance",
+    "type": "DocType"
+   },
+   {
+    "color": "#fd7e14",
+    "doc_view": "List",
+    "label": "Expense Claims",
+    "link_to": "Expense Claim",
+    "type": "DocType"
+   }
+  ],
+  "title": "Employee Self Service",
+  "type": "Workspace"
+ }
+]

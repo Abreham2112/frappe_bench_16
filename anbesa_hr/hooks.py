@@ -11,15 +11,14 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "anbesa_hr",
-# 		"logo": "/assets/anbesa_hr/logo.png",
-# 		"title": "anbesa_hr",
-# 		"route": "/anbesa_hr",
-# 		"has_permission": "anbesa_hr.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+    {
+        "name": "anbesa_hr",
+        "logo": "/assets/anbesa_hr/logo/Main-Logo-scaled.png",
+        "title": "Anbesa HRMS",
+        "route": "/desk/employee-self-service",
+    }
+]
 
 # Includes in <head>
 # ------------------
@@ -43,7 +42,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"User" : "public/js/user.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -60,9 +59,11 @@ app_license = "mit"
 # home_page = "login"
 
 # website user home page (by Role)
-# role_home_page = {
-# 	"Role": "home_page"
-# }
+role_home_page = {
+	# "Role": "home_page"
+    "Employee": "/desk/employee-self-service",
+    "HR Manager": "/desk/hr"
+}
 
 # Generators
 # ----------
@@ -151,8 +152,19 @@ after_migrate = "anbesa_hr.setup.bootstrap_anbesa_bank"
 # 		"on_cancel": "method",
 # 		"on_trash": "method"
 # 	}
-# }
+# } 
 
+doc_events = {
+    "User": {
+        "validate": "anbesa_hr.user_events.sync_user_module_profile"
+    },
+    "Module Profile": {
+        "on_update": "anbesa_hr.user_events.sync_users_on_module_profile_change"
+    },
+    "Role Profile": {
+        "on_update": "anbesa_hr.user_events.sync_users_on_role_profile_change"
+    }
+}
 # Scheduled Tasks
 # ---------------
 
@@ -283,7 +295,7 @@ fixtures = [
     {
         "dt": "Custom DocPerm",
         "filters": [
-            ["parent", "in", ["Salary Structure Assignment", "Payroll Entry", "Employee"]]
+            ["parent", "in", ["Salary Structure Assignment", "Payroll Entry", "Employee", "Leave Application", "Leave Allocation", "Attendance", "Expense Claim"]]
         ]
     },
     {
@@ -297,5 +309,23 @@ fixtures = [
         "filters": [
             ["name", "=", "Anbesa Slogan Hero Banner"]
         ]
-    }
+    },
+    {
+        "dt": "Role Profile",
+        "filters": [
+            ["name", "in", ["ESS Profile", "MSS Profile", "HR Profile"]]
+        ]
+    },
+    {
+        "dt": "Module Profile",
+        "filters": [
+            ["name", "in", ["ESS Module Profile", "MSS Module Profile", "HR Module Profile"]]
+        ]
+    },
+    {
+        "dt": "Workspace",
+        "filters": [
+            ["name", "in", ["Employee Self Service", "Manager Self Service"]]
+        ]
+    },
 ]
