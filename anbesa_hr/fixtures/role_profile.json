@@ -1,0 +1,62 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2026-11-05 14:50:20.661586",
+  "name": "MSS Profile",
+  "role_profile": "MSS Profile",
+  "roles": [
+   {
+    "role": "Employee"
+   },
+   {
+    "role": "Leave Approver"
+   },
+   {
+    "role": "Expense Approver"
+   },
+   {
+    "role": "Employee Self Service"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2026-11-05 15:37:14.041476",
+  "name": "ESS Profile",
+  "role_profile": "ESS Profile",
+  "roles": [
+   {
+    "role": "Employee Self Service"
+   },
+   {
+    "role": "Employee"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2026-11-05 14:50:10.984752",
+  "name": "HR Profile",
+  "role_profile": "HR Profile",
+  "roles": [
+   {
+    "role": "Employee"
+   },
+   {
+    "role": "HR User"
+   },
+   {
+    "role": "HR Manager"
+   },
+   {
+    "role": "Leave Approver"
+   },
+   {
+    "role": "Employee Self Service"
+   }
+  ]
+ }
+]

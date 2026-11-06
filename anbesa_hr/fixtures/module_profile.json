@@ -1,0 +1,413 @@
+[
+ {
+  "block_modules": [
+   {
+    "module": "Assets"
+   },
+   {
+    "module": "Automation"
+   },
+   {
+    "module": "Build"
+   },
+   {
+    "module": "Bulk Transaction"
+   },
+   {
+    "module": "Communication"
+   },
+   {
+    "module": "Contacts"
+   },
+   {
+    "module": "Core"
+   },
+   {
+    "module": "CRM"
+   },
+   {
+    "module": "Custom"
+   },
+   {
+    "module": "Data"
+   },
+   {
+    "module": "Desk"
+   },
+   {
+    "module": "EDI"
+   },
+   {
+    "module": "Email"
+   },
+   {
+    "module": "ERPNext Integrations"
+   },
+   {
+    "module": "Expenses"
+   },
+   {
+    "module": "Geo"
+   },
+   {
+    "module": "HR"
+   },
+   {
+    "module": "Integrations"
+   },
+   {
+    "module": "Maintenance"
+   },
+   {
+    "module": "Manufacturing"
+   },
+   {
+    "module": "Payroll"
+   },
+   {
+    "module": "Portal"
+   },
+   {
+    "module": "Printing"
+   },
+   {
+    "module": "Projects"
+   },
+   {
+    "module": "Quality Management"
+   },
+   {
+    "module": "Recruitment"
+   },
+   {
+    "module": "Regional"
+   },
+   {
+    "module": "Selling"
+   },
+   {
+    "module": "Setup"
+   },
+   {
+    "module": "Stock"
+   },
+   {
+    "module": "Subcontracting"
+   },
+   {
+    "module": "Support"
+   },
+   {
+    "module": "System"
+   },
+   {
+    "module": "Tax and Benefits"
+   },
+   {
+    "module": "Telephony"
+   },
+   {
+    "module": "Tenure"
+   },
+   {
+    "module": "Users"
+   },
+   {
+    "module": "Utilities"
+   },
+   {
+    "module": "Website"
+   },
+   {
+    "module": "Workflow"
+   },
+   {
+    "module": "HR Setup"
+   },
+   {
+    "module": "Buying"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Module Profile",
+  "modified": "2026-11-06 09:33:32.355604",
+  "module_profile_name": "MSS Module Profile",
+  "name": "MSS Module Profile"
+ },
+ {
+  "block_modules": [
+   {
+    "module": "Automation"
+   },
+   {
+    "module": "Communication"
+   },
+   {
+    "module": "Contacts"
+   },
+   {
+    "module": "CRM"
+   },
+   {
+    "module": "Custom"
+   },
+   {
+    "module": "Data"
+   },
+   {
+    "module": "Desk"
+   },
+   {
+    "module": "EDI"
+   },
+   {
+    "module": "Email"
+   },
+   {
+    "module": "ERPNext Integrations"
+   },
+   {
+    "module": "Expenses"
+   },
+   {
+    "module": "Geo"
+   },
+   {
+    "module": "HR"
+   },
+   {
+    "module": "HR Setup"
+   },
+   {
+    "module": "Leaves"
+   },
+   {
+    "module": "Maintenance"
+   },
+   {
+    "module": "Manufacturing"
+   },
+   {
+    "module": "Payroll"
+   },
+   {
+    "module": "Performance"
+   },
+   {
+    "module": "Portal"
+   },
+   {
+    "module": "Printing"
+   },
+   {
+    "module": "Projects"
+   },
+   {
+    "module": "Quality Management"
+   },
+   {
+    "module": "Recruitment"
+   },
+   {
+    "module": "Regional"
+   },
+   {
+    "module": "Selling"
+   },
+   {
+    "module": "Setup"
+   },
+   {
+    "module": "Shift and Attendance"
+   },
+   {
+    "module": "Stock"
+   },
+   {
+    "module": "Subcontracting"
+   },
+   {
+    "module": "Support"
+   },
+   {
+    "module": "System"
+   },
+   {
+    "module": "Tax and Benefits"
+   },
+   {
+    "module": "Telephony"
+   },
+   {
+    "module": "Tenure"
+   },
+   {
+    "module": "Users"
+   },
+   {
+    "module": "Utilities"
+   },
+   {
+    "module": "Website"
+   },
+   {
+    "module": "Workflow"
+   },
+   {
+    "module": "Accounts"
+   },
+   {
+    "module": "Assets"
+   },
+   {
+    "module": "Build"
+   },
+   {
+    "module": "Bulk Transaction"
+   },
+   {
+    "module": "Buying"
+   },
+   {
+    "module": "Core"
+   },
+   {
+    "module": "Integrations"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Module Profile",
+  "modified": "2026-11-06 09:35:18.508548",
+  "module_profile_name": "ESS Module Profile",
+  "name": "ESS Module Profile"
+ },
+ {
+  "block_modules": [
+   {
+    "module": "Assets"
+   },
+   {
+    "module": "Automation"
+   },
+   {
+    "module": "Build"
+   },
+   {
+    "module": "Bulk Transaction"
+   },
+   {
+    "module": "Buying"
+   },
+   {
+    "module": "Communication"
+   },
+   {
+    "module": "Contacts"
+   },
+   {
+    "module": "Core"
+   },
+   {
+    "module": "CRM"
+   },
+   {
+    "module": "Custom"
+   },
+   {
+    "module": "Data"
+   },
+   {
+    "module": "Desk"
+   },
+   {
+    "module": "EDI"
+   },
+   {
+    "module": "Email"
+   },
+   {
+    "module": "ERPNext Integrations"
+   },
+   {
+    "module": "Expenses"
+   },
+   {
+    "module": "Geo"
+   },
+   {
+    "module": "Integrations"
+   },
+   {
+    "module": "Maintenance"
+   },
+   {
+    "module": "Manufacturing"
+   },
+   {
+    "module": "Portal"
+   },
+   {
+    "module": "Printing"
+   },
+   {
+    "module": "Projects"
+   },
+   {
+    "module": "Quality Management"
+   },
+   {
+    "module": "Regional"
+   },
+   {
+    "module": "Selling"
+   },
+   {
+    "module": "Setup"
+   },
+   {
+    "module": "Shift and Attendance"
+   },
+   {
+    "module": "Stock"
+   },
+   {
+    "module": "Subcontracting"
+   },
+   {
+    "module": "Support"
+   },
+   {
+    "module": "System"
+   },
+   {
+    "module": "Tax and Benefits"
+   },
+   {
+    "module": "Telephony"
+   },
+   {
+    "module": "Tenure"
+   },
+   {
+    "module": "Users"
+   },
+   {
+    "module": "Utilities"
+   },
+   {
+    "module": "Website"
+   },
+   {
+    "module": "Workflow"
+   },
+   {
+    "module": "Accounts"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Module Profile",
+  "modified": "2026-11-06 09:30:12.800849",
+  "module_profile_name": "HR Module Profile",
+  "name": "HR Module Profile"
+ }
+]
