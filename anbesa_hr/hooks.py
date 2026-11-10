@@ -16,7 +16,7 @@ add_to_apps_screen = [
         "name": "anbesa_hr",
         "logo": "/assets/anbesa_hr/logo/Main-Logo-scaled.png",
         "title": "Anbesa HRMS",
-        "route": "/desk/employee-self-service",
+        "route": "/app/employee-self-service",
     }
 ]
 
@@ -39,7 +39,7 @@ add_to_apps_screen = [
 # webform_include_css = {"doctype": "public/css/doctype.css"}
 
 # include js in page
-# page_js = {"page" : "public/js/file.js"}
+page_js = {"organizational-chart" : "public/js/custom_org_chart.js"}
 
 # include js in doctype views
 doctype_js = {"User" : "public/js/user.js"}
@@ -60,9 +60,13 @@ doctype_js = {"User" : "public/js/user.js"}
 
 # website user home page (by Role)
 role_home_page = {
-	# "Role": "home_page"
-    "Employee": "/desk/employee-self-service",
-    "HR Manager": "/desk/hr"
+    "System Manager": "app/anbesa-hr",
+    "HR Manager": "app/anbesa-hr",
+    "HR User": "app/anbesa-hr",
+    "Leave Approver": "app/manager-self-service",
+    "Expense Approver": "app/manager-self-service",
+    "Employee Self Service": "app/employee-self-service",
+    "Employee": "app/employee-self-service",
 }
 
 # Generators
@@ -193,10 +197,10 @@ doc_events = {
 
 # Overriding Methods
 # ------------------------------
-#
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "anbesa_hr.event.get_events"
-# }
+
+override_whitelisted_methods = {
+    "frappe.apps.get_apps": "anbesa_hr.api.get_apps"
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
@@ -307,19 +311,19 @@ fixtures = [
     {
         "dt": "Custom HTML Block",
         "filters": [
-            ["name", "=", "Anbesa Slogan Hero Banner"]
+            ["name", "in", ["Anbesa Slogan Hero Banner", "Anbesa ESS Interactive Hub", "Anbesa MSS Command Hub"]]
         ]
     },
     {
         "dt": "Role",
         "filters": [
-            ["name", "in", ["Employee Self Service"]]
+            ["name", "in", ["Employee Self Service", "Internal Auditor"]]
         ]
     },
     {
         "dt": "Role Profile",
         "filters": [
-            ["name", "in", ["ESS Profile", "MSS Profile", "HR Profile"]]
+            ["name", "in", ["ESS Profile", "MSS Profile", "HR Profile", "Auditor Profile"]]
         ]
     },
     {
@@ -331,7 +335,7 @@ fixtures = [
     {
         "dt": "Workspace",
         "filters": [
-            ["name", "in", ["Employee Self Service", "Manager Self Service"]]
+            ["name", "in", ["Employee Self Service", "Manager Self Service", "Anbesa HR"]]
         ]
     },
     # Custom fields / UI changes

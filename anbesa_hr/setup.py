@@ -4,7 +4,7 @@ import frappe
 
 def bootstrap_anbesa_bank():
     """
-    Automated Enterprise Configuration for Lion International Bank (Anbesa Bank).
+    Automated Enterprise Configuration for Anbesa Bank.
     Runs automatically after every `bench migrate`.
     Idempotent, robust, and safe for team collaboration across dev, UAT, and prod.
     """
@@ -17,6 +17,9 @@ def bootstrap_anbesa_bank():
 
         # 3. Configure Administrator Default Workspace & Pin to Sidebar
         _configure_workspace_and_sidebar()
+
+        # 4. Enforce RBAC on Organizational Chart (Page access)
+        _ensure_org_chart_rbac()
 
         frappe.db.commit()
         frappe.clear_cache()
@@ -76,3 +79,17 @@ def _configure_workspace_and_sidebar():
         add_to_sidebar(ws_doc)
     except Exception:
         pass
+
+def _ensure_org_chart_rbac():
+    """
+    Enforces Enterprise RBAC on Organizational Chart:
+    Restricts the global 'organizational-chart' Page in MariaDB strictly to HR & System Manager.
+    Removes Employee and Employee Self Service roles.
+    """
+    if frappe.db.exists("Page", "organizational-chart"):
+        page = frappe.get_doc("Page", "organizational-chart")
+        allowed_roles = ["HR Manager", "HR User", "System Manager", "Internal Auditor"]
+        page.set("roles", [])
+        for role in allowed_roles:
+            page.append("roles", {"role": role})
+        page.save(ignore_permissions=True)

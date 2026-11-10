@@ -1,11 +1,414 @@
 [
  {
   "charts": [],
-  "content": "[{\"id\": \"hero_banner_01\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Anbesa Slogan Hero Banner\", \"col\": 12}}, {\"id\": \"header_actions\", \"type\": \"header\", \"data\": {\"text\": \"Self Service Quick Actions\", \"level\": 4, \"col\": 12}}, {\"id\": \"sc_leave\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Apply for Leave\", \"col\": 3}}, {\"id\": \"sc_payslips\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Payslips\", \"col\": 3}}, {\"id\": \"sc_attendance\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Attendance\", \"col\": 3}}, {\"id\": \"sc_expenses\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Claims\", \"col\": 3}}, {\"id\": \"header_records\", \"type\": \"header\", \"data\": {\"text\": \"My Recent Activity\", \"level\": 4, \"col\": 12}}, {\"id\": \"ql_leaves\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My Leave Applications\", \"col\": 12}}]",
+  "content": "[{\"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Anbesa Slogan Hero Banner\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Master\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Scales (Grade/Step)\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Month-End Payroll\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Slips\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Maker-Checker Assignments\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Applications\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\" style=\\\"color:#F0CD6E\\\"\\u003e\\u003cb\\u003eBanking Operations &amp; HR Masters\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Personnel Master & Dossier\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Banking Scales & Payroll Engine\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Branch Network & Structure\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Leaves & Bank Calendar\", \"col\": 6}}]",
   "custom_blocks": [
    {
     "custom_block_name": "Anbesa Slogan Hero Banner",
     "label": "Anbesa Slogan Hero Banner"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "external_link": null,
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "shield",
+  "indicator_color": "yellow",
+  "is_hidden": 0,
+  "label": "Anbesa HR",
+  "link_to": null,
+  "link_type": null,
+  "links": [
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Personnel Master & Dossier",
+    "link_count": 0,
+    "link_to": null,
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Card Break"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Employee Registry (የሰራተኛ ማህደር)",
+    "link_count": 0,
+    "link_to": "Employee",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Ethiopian Regions",
+    "link_count": 0,
+    "link_to": "Ethiopian Region",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Zones & Sub-Cities",
+    "link_count": 0,
+    "link_to": "Zone or Subcity",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Banking Scales & Payroll Engine",
+    "link_count": 0,
+    "link_to": null,
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Card Break"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Pay Scale Matrix (Grade I-VI)",
+    "link_count": 0,
+    "link_to": "Salary Scale",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Salary Structures (Operations / Exec)",
+    "link_count": 0,
+    "link_to": "Salary Structure",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Salary Assignments (Two-Man Rule)",
+    "link_count": 0,
+    "link_to": "Salary Structure Assignment",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Payroll Runs",
+    "link_count": 0,
+    "link_to": "Payroll Entry",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Salary Slips",
+    "link_count": 0,
+    "link_to": "Salary Slip",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Branch Network & Structure",
+    "link_count": 0,
+    "link_to": null,
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Card Break"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Nationwide Branches",
+    "link_count": 0,
+    "link_to": "Branch",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Directorates & Departments",
+    "link_count": 0,
+    "link_to": "Department",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Designations & Roles",
+    "link_count": 0,
+    "link_to": "Designation",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Leaves & Bank Calendar",
+    "link_count": 0,
+    "link_to": null,
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Card Break"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Leave Requests",
+    "link_count": 0,
+    "link_to": "Leave Application",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Leave Allocations",
+    "link_count": 0,
+    "link_to": "Leave Allocation",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Bank Holiday Lists",
+    "link_count": 0,
+    "link_to": "Holiday List",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   }
+  ],
+  "modified": "2026-11-09 15:27:50.904756",
+  "module": "anbesa_hr",
+  "module_onboarding": null,
+  "name": "Anbesa HR",
+  "number_cards": [],
+  "parent_page": "",
+  "public": 1,
+  "quick_lists": [],
+  "restrict_to_domain": null,
+  "roles": [
+   {
+    "role": "HR User"
+   },
+   {
+    "role": "HR Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "sequence_id": 0.5,
+  "shortcuts": [
+   {
+    "color": "Blue",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Employee Master",
+    "link_to": "Employee",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": "[[\"Employee\", \"status\", \"=\", \"Active\"]]",
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Green",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Salary Scales (Grade/Step)",
+    "link_to": "Salary Scale",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Orange",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Month-End Payroll",
+    "link_to": "Payroll Entry",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Grey",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Salary Slips",
+    "link_to": "Salary Slip",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Purple",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Maker-Checker Assignments",
+    "link_to": "Salary Structure Assignment",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Cyan",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Leave Applications",
+    "link_to": "Leave Application",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   }
+  ],
+  "standard": 0,
+  "title": "Anbesa HR",
+  "type": "Workspace"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"ess_hub\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Anbesa ESS Interactive Hub\", \"col\": 12}}, {\"id\": \"header_requests\", \"type\": \"header\", \"data\": {\"text\": \"My Recent Requests & Approvals\", \"level\": 4, \"col\": 12}}, {\"id\": \"ql_my_leaves\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My Leave Applications\", \"col\": 6}}, {\"id\": \"ql_my_claims\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My Expense Claims\", \"col\": 6}}]",
+  "custom_blocks": [
+   {
+    "custom_block_name": "Anbesa ESS Interactive Hub",
+    "label": "Anbesa ESS Interactive Hub"
    }
   ],
   "docstatus": 0,
@@ -20,7 +423,7 @@
   "link_to": null,
   "link_type": null,
   "links": [],
-  "modified": "2026-11-05 15:21:06.541170",
+  "modified": "2026-11-09 15:27:50.871188",
   "module": "anbesa_hr",
   "module_onboarding": null,
   "name": "Employee Self Service",
@@ -32,18 +435,26 @@
     "document_type": "Leave Application",
     "label": "My Leave Applications",
     "quick_list_filter": null
+   },
+   {
+    "document_type": "Expense Claim",
+    "label": "My Expense Claims",
+    "quick_list_filter": null
    }
   ],
   "restrict_to_domain": null,
   "roles": [
    {
     "role": "Employee"
+   },
+   {
+    "role": "Employee Self Service"
    }
   ],
   "sequence_id": 1.0,
   "shortcuts": [
    {
-    "color": "#28a745",
+    "color": "#F0CD6E",
     "doc_view": "New",
     "format": null,
     "icon": null,
@@ -71,7 +482,7 @@
     "url": null
    },
    {
-    "color": "#ffc107",
+    "color": "#F0CD6E",
     "doc_view": "List",
     "format": null,
     "icon": null,
@@ -101,6 +512,118 @@
   ],
   "standard": 0,
   "title": "Employee Self Service",
+  "type": "Workspace"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"mss_hub\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Anbesa MSS Command Hub\", \"col\": 12}}, {\"id\": \"header_team_action\", \"type\": \"header\", \"data\": {\"text\": \"Branch Team Action Queue\", \"level\": 4, \"col\": 12}}, {\"id\": \"ql_team_leaves\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Team Leave Applications\", \"col\": 6}}, {\"id\": \"ql_team_claims\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Team Expense Claims\", \"col\": 6}}]",
+  "custom_blocks": [
+   {
+    "custom_block_name": "Anbesa MSS Command Hub",
+    "label": "Anbesa MSS Command Hub"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "external_link": null,
+  "for_user": null,
+  "hide_custom": 0,
+  "icon": "users",
+  "indicator_color": "green",
+  "is_hidden": 0,
+  "label": "Manager Self Service",
+  "link_to": null,
+  "link_type": "DocType",
+  "links": [],
+  "modified": "2026-11-09 15:27:50.893318",
+  "module": "anbesa_hr",
+  "module_onboarding": null,
+  "name": "Manager Self Service",
+  "number_cards": [],
+  "parent_page": null,
+  "public": 1,
+  "quick_lists": [
+   {
+    "document_type": "Leave Application",
+    "label": "Team Leave Applications",
+    "quick_list_filter": null
+   },
+   {
+    "document_type": "Expense Claim",
+    "label": "Team Expense Claims",
+    "quick_list_filter": null
+   }
+  ],
+  "restrict_to_domain": null,
+  "roles": [
+   {
+    "role": "Leave Approver"
+   },
+   {
+    "role": "Expense Approver"
+   }
+  ],
+  "sequence_id": 0.8,
+  "shortcuts": [
+   {
+    "color": "#dc3545",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Team Leave Approvals",
+    "link_to": "Leave Application",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "#ffc107",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Team Expense Claims",
+    "link_to": "Expense Claim",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "#F0CD6E",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Team Attendance Ledger",
+    "link_to": "Attendance",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "#17a2b8",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Branch Staff Directory",
+    "link_to": "Employee",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   }
+  ],
+  "standard": 0,
+  "title": "Manager Self Service",
   "type": "Workspace"
  }
 ]

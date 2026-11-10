@@ -58,5 +58,23 @@
     "role": "Employee Self Service"
    }
   ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2026-11-09 12:02:19.030377",
+  "name": "Auditor Profile",
+  "role_profile": "Auditor Profile",
+  "roles": [
+   {
+    "role": "Employee"
+   },
+   {
+    "role": "Employee Self Service"
+   },
+   {
+    "role": "Internal Auditor"
+   }
+  ]
  }
 ]

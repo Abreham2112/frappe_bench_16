@@ -2,7 +2,7 @@ import frappe
 
 def create_mock_employees():
     """
-    Creates 5 fictional Lion International Bank employees for payroll testing.
+    Creates 5 fictional Anbesa Bank employees for payroll testing.
     Idempotent: Safe to run multiple times without creating duplicates.
     """
     # 1. Dynamically get whatever company you created during the Setup Wizard

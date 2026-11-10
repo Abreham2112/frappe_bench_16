@@ -387,5 +387,550 @@
   "to_date": "2026-12-31",
   "total_holidays": 62.0,
   "weekly_off": "Saturday"
+ },
+ {
+  "color": null,
+  "country": "ET",
+  "docstatus": 0,
+  "doctype": "Holiday List",
+  "from_date": "2026-05-01",
+  "holiday_list_name": "Ethiopian Holiday List",
+  "holidays": [
+   {
+    "description": "የዓለም የሠራተኞች (የላብአደሮች) ቀን",
+    "holiday_date": "2026-05-01",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-05-03",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የአርበኞች (የድል) ቀን በዓል",
+    "holiday_date": "2026-05-05",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-05-10",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-05-17",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-05-24",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የኢድ አልአድሃ (አረፋ) (ግምት)",
+    "holiday_date": "2026-05-27",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-05-31",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-06-07",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-06-14",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-06-21",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-06-28",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-07-05",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-07-12",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-07-19",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-07-26",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-08-02",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-08-09",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-08-16",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-08-23",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የመውሊድ በዓል (ግምት)",
+    "holiday_date": "2026-08-25",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-08-30",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-09-06",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የዘመን መለወጫ (እንቁጣጣሽ) በዓል",
+    "holiday_date": "2026-09-11",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-09-13",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-09-20",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-09-27",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-10-04",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-10-11",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-10-18",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-10-25",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-11-01",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-11-08",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-11-15",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-11-22",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-11-29",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-12-06",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-12-13",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-12-20",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2026-12-27",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-01-03",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የገና ወይም የልደት በዓል",
+    "holiday_date": "2027-01-07",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-01-10",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-01-17",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የጥምቀት በዓል",
+    "holiday_date": "2027-01-19",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-01-24",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-01-31",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-02-07",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-02-14",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-02-21",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-02-28",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የአድዋ ድል በዓል",
+    "holiday_date": "2027-03-02",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-03-07",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የኢድ አልፈጥር (ግምት)",
+    "holiday_date": "2027-03-09",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-03-14",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-03-21",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-03-28",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-04-04",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-04-11",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-04-18",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-04-25",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የስቅለት በዓል",
+    "holiday_date": "2027-04-30",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "የዓለም የሠራተኞች (የላብአደሮች) ቀን",
+    "holiday_date": "2027-05-01",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-05-02",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የአርበኞች (የድል) ቀን በዓል",
+    "holiday_date": "2027-05-05",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-05-09",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-05-16",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-05-23",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-05-30",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-06-06",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-06-13",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-06-20",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-06-27",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-07-04",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-07-11",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-07-18",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-07-25",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-08-01",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-08-08",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የመውሊድ በዓል (ግምት)",
+    "holiday_date": "2027-08-14",
+    "is_half_day": 0,
+    "weekly_off": 0
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-08-15",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-08-22",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-08-29",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-09-05",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-09-12",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-09-19",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "Sunday",
+    "holiday_date": "2027-09-26",
+    "is_half_day": 0,
+    "weekly_off": 1
+   },
+   {
+    "description": "የመስቀል በዓል",
+    "holiday_date": "2027-09-28",
+    "is_half_day": 0,
+    "weekly_off": 0
+   }
+  ],
+  "is_half_day": 0,
+  "modified": "2026-10-30 17:42:35.626848",
+  "name": "Ethiopian Holiday List",
+  "subdivision": "",
+  "to_date": "2027-09-30",
+  "total_holidays": 88.0,
+  "weekly_off": "Sunday"
  }
 ]
