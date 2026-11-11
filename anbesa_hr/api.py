@@ -52,15 +52,19 @@ def get_employee_hierarchy(employee_id=None):
         else:
             break
 
+    # Safe check: If no reports_to was found, check department head only if the column exists
     if not superiors and emp.get("department"):
         dept_name = emp.get("department")
-        dept = frappe.db.get_value("Department", dept_name, ["custom_department_head", "head_of_department"], as_dict=True)
-        if dept:
-            head_id = dept.get("custom_department_head") or dept.get("head_of_department")
-            if head_id and head_id != target_emp_id:
-                sup = frappe.db.get_value("Employee", head_id, fields, as_dict=True)
-                if sup:
-                    superiors.insert(0, sup)
+        head_id = None
+        for col in ["head_of_department", "custom_department_head", "department_head"]:
+            if frappe.db.has_column("Department", col):
+                head_id = frappe.db.get_value("Department", dept_name, col)
+                if head_id:
+                    break
+        if head_id and head_id != target_emp_id:
+            sup = frappe.db.get_value("Employee", head_id, fields, as_dict=True)
+            if sup:
+                superiors.insert(0, sup)
 
     subordinates = frappe.get_all(
         "Employee",
