@@ -42,8 +42,8 @@ def get_employee_hierarchy(employee_id=None):
     superiors = []
     visited = {target_emp_id}
     cur_supervisor = emp.get("reports_to")
-
-    while cur_supervisor and cur_supervisor not in visited and len(superiors) < 5:
+    max_superiors = 5 if is_hr else 1
+    while cur_supervisor and cur_supervisor not in visited and len(superiors) < max_superiors:
         visited.add(cur_supervisor)
         sup = frappe.db.get_value("Employee", cur_supervisor, fields, as_dict=True)
         if sup:

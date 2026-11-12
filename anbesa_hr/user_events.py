@@ -14,6 +14,10 @@ def sync_user_module_profile(doc, method=None):
     whenever a Role Profile is assigned to a User.
     Supports both single link (role_profile_name) and v16 multi-select (role_profiles).
     """
+    user_roles = [r.role for r in getattr(doc, "roles", []) if getattr(r, "role", None)]
+    if doc.name == "Administrator" or "System Manager" in user_roles:
+        return
+
     assigned_profiles = []
     if getattr(doc, "role_profile_name", None):
         assigned_profiles.append(doc.role_profile_name)

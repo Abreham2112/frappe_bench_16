@@ -5,6 +5,10 @@ const ROLE_TO_MODULE_PROFILE_MAP = {
 };
 
 function auto_sync_module_profile(frm) {
+         let user_roles = (frm.doc.roles || []).map(r => r.role);
+if (frm.doc.name === "Administrator" || user_roles.includes("System Manager") || frappe.user_roles.includes("System Manager")) {
+    return;
+}
 	let assigned_profiles = [];
 	if (frm.doc.role_profile_name) {
 		assigned_profiles.push(frm.doc.role_profile_name);
