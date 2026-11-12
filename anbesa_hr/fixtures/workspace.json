@@ -1,7 +1,7 @@
 [
  {
   "charts": [],
-  "content": "[{\"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Anbesa Slogan Hero Banner\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Master\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Scales (Grade/Step)\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Month-End Payroll\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Slips\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Maker-Checker Assignments\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Applications\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\" style=\\\"color:#F0CD6E\\\"\\u003e\\u003cb\\u003eBanking Operations &amp; HR Masters\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Personnel Master & Dossier\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Banking Scales & Payroll Engine\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Branch Network & Structure\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Leaves & Bank Calendar\", \"col\": 6}}]",
+  "content": "[{\"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Anbesa Slogan Hero Banner\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Master\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Applications\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Slips\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Scales (Grade/Step)\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Month-End Payroll\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Maker-Checker Assignments\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\" style=\\\"color:#F0CD6E\\\"\\u003e\\u003cb\\u003eBanking Operations &amp; HR Masters\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Personnel Master & Dossier\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Banking Scales & Payroll Engine\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Branch Network & Structure\", \"col\": 6}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Leaves & Bank Calendar\", \"col\": 6}}]",
   "custom_blocks": [
    {
     "custom_block_name": "Anbesa Slogan Hero Banner",
@@ -291,7 +291,7 @@
     "type": "Link"
    }
   ],
-  "modified": "2026-11-09 15:27:50.904756",
+  "modified": "2026-11-12 15:34:03.234527",
   "module": "anbesa_hr",
   "module_onboarding": null,
   "name": "Anbesa HR",
@@ -309,6 +309,9 @@
    },
    {
     "role": "System Manager"
+   },
+   {
+    "role": "HR Leave Officer"
    }
   ],
   "sequence_id": 0.5,
@@ -423,7 +426,7 @@
   "link_to": null,
   "link_type": null,
   "links": [],
-  "modified": "2026-11-09 15:27:50.871188",
+  "modified": "2026-11-09 15:52:22.426205",
   "module": "anbesa_hr",
   "module_onboarding": null,
   "name": "Employee Self Service",
@@ -535,7 +538,7 @@
   "link_to": null,
   "link_type": "DocType",
   "links": [],
-  "modified": "2026-11-09 15:27:50.893318",
+  "modified": "2026-11-09 15:52:22.454134",
   "module": "anbesa_hr",
   "module_onboarding": null,
   "name": "Manager Self Service",

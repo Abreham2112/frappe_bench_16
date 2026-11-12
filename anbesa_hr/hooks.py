@@ -24,7 +24,7 @@ add_to_apps_screen = [
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/anbesa_hr/css/anbesa_hr.css"
+app_include_css = "/assets/anbesa_hr/css/anbesa_hr.css"
 # app_include_js = "/assets/anbesa_hr/js/anbesa_hr.js"
 
 # include js, css files in header of web template

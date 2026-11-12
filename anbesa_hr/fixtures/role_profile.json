@@ -2,6 +2,24 @@
  {
   "docstatus": 0,
   "doctype": "Role Profile",
+  "modified": "2026-11-09 12:02:19.030377",
+  "name": "Auditor Profile",
+  "role_profile": "Auditor Profile",
+  "roles": [
+   {
+    "role": "Employee"
+   },
+   {
+    "role": "Employee Self Service"
+   },
+   {
+    "role": "Internal Auditor"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
   "modified": "2026-11-05 14:50:20.661586",
   "name": "MSS Profile",
   "role_profile": "MSS Profile",
@@ -56,24 +74,6 @@
    },
    {
     "role": "Employee Self Service"
-   }
-  ]
- },
- {
-  "docstatus": 0,
-  "doctype": "Role Profile",
-  "modified": "2026-11-09 12:02:19.030377",
-  "name": "Auditor Profile",
-  "role_profile": "Auditor Profile",
-  "roles": [
-   {
-    "role": "Employee"
-   },
-   {
-    "role": "Employee Self Service"
-   },
-   {
-    "role": "Internal Auditor"
    }
   ]
  }

@@ -126,13 +126,148 @@
    },
    {
     "module": "Buying"
+   },
+   {
+    "module": "Accounts"
    }
   ],
   "docstatus": 0,
   "doctype": "Module Profile",
-  "modified": "2026-11-06 09:33:32.355604",
+  "modified": "2026-11-09 16:00:06.122621",
   "module_profile_name": "MSS Module Profile",
   "name": "MSS Module Profile"
+ },
+ {
+  "block_modules": [
+   {
+    "module": "Assets"
+   },
+   {
+    "module": "Automation"
+   },
+   {
+    "module": "Build"
+   },
+   {
+    "module": "Bulk Transaction"
+   },
+   {
+    "module": "Buying"
+   },
+   {
+    "module": "Communication"
+   },
+   {
+    "module": "Contacts"
+   },
+   {
+    "module": "Core"
+   },
+   {
+    "module": "CRM"
+   },
+   {
+    "module": "Custom"
+   },
+   {
+    "module": "Data"
+   },
+   {
+    "module": "Desk"
+   },
+   {
+    "module": "EDI"
+   },
+   {
+    "module": "Email"
+   },
+   {
+    "module": "ERPNext Integrations"
+   },
+   {
+    "module": "Expenses"
+   },
+   {
+    "module": "Geo"
+   },
+   {
+    "module": "Integrations"
+   },
+   {
+    "module": "Maintenance"
+   },
+   {
+    "module": "Manufacturing"
+   },
+   {
+    "module": "Portal"
+   },
+   {
+    "module": "Printing"
+   },
+   {
+    "module": "Projects"
+   },
+   {
+    "module": "Quality Management"
+   },
+   {
+    "module": "Regional"
+   },
+   {
+    "module": "Selling"
+   },
+   {
+    "module": "Setup"
+   },
+   {
+    "module": "Stock"
+   },
+   {
+    "module": "Subcontracting"
+   },
+   {
+    "module": "Support"
+   },
+   {
+    "module": "System"
+   },
+   {
+    "module": "Tax and Benefits"
+   },
+   {
+    "module": "Telephony"
+   },
+   {
+    "module": "Tenure"
+   },
+   {
+    "module": "Users"
+   },
+   {
+    "module": "Utilities"
+   },
+   {
+    "module": "Website"
+   },
+   {
+    "module": "Workflow"
+   },
+   {
+    "module": "Accounts"
+   },
+   {
+    "module": "Private"
+   },
+   {
+    "module": "Social"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Module Profile",
+  "modified": "2026-11-06 10:55:53.193783",
+  "module_profile_name": "HR Module Profile",
+  "name": "HR Module Profile"
  },
  {
   "block_modules": [
@@ -283,140 +418,8 @@
   ],
   "docstatus": 0,
   "doctype": "Module Profile",
-  "modified": "2026-11-06 14:28:05.269736",
+  "modified": "2026-11-09 16:25:00.509878",
   "module_profile_name": "ESS Module Profile",
   "name": "ESS Module Profile"
- },
- {
-  "block_modules": [
-   {
-    "module": "Assets"
-   },
-   {
-    "module": "Automation"
-   },
-   {
-    "module": "Build"
-   },
-   {
-    "module": "Bulk Transaction"
-   },
-   {
-    "module": "Buying"
-   },
-   {
-    "module": "Communication"
-   },
-   {
-    "module": "Contacts"
-   },
-   {
-    "module": "Core"
-   },
-   {
-    "module": "CRM"
-   },
-   {
-    "module": "Custom"
-   },
-   {
-    "module": "Data"
-   },
-   {
-    "module": "Desk"
-   },
-   {
-    "module": "EDI"
-   },
-   {
-    "module": "Email"
-   },
-   {
-    "module": "ERPNext Integrations"
-   },
-   {
-    "module": "Expenses"
-   },
-   {
-    "module": "Geo"
-   },
-   {
-    "module": "Integrations"
-   },
-   {
-    "module": "Maintenance"
-   },
-   {
-    "module": "Manufacturing"
-   },
-   {
-    "module": "Portal"
-   },
-   {
-    "module": "Printing"
-   },
-   {
-    "module": "Projects"
-   },
-   {
-    "module": "Quality Management"
-   },
-   {
-    "module": "Regional"
-   },
-   {
-    "module": "Selling"
-   },
-   {
-    "module": "Setup"
-   },
-   {
-    "module": "Stock"
-   },
-   {
-    "module": "Subcontracting"
-   },
-   {
-    "module": "Support"
-   },
-   {
-    "module": "System"
-   },
-   {
-    "module": "Tax and Benefits"
-   },
-   {
-    "module": "Telephony"
-   },
-   {
-    "module": "Tenure"
-   },
-   {
-    "module": "Users"
-   },
-   {
-    "module": "Utilities"
-   },
-   {
-    "module": "Website"
-   },
-   {
-    "module": "Workflow"
-   },
-   {
-    "module": "Accounts"
-   },
-   {
-    "module": "Private"
-   },
-   {
-    "module": "Social"
-   }
-  ],
-  "docstatus": 0,
-  "doctype": "Module Profile",
-  "modified": "2026-11-06 10:55:53.193783",
-  "module_profile_name": "HR Module Profile",
-  "name": "HR Module Profile"
  }
 ]

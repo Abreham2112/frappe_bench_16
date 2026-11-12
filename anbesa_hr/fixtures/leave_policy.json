@@ -9,7 +9,7 @@
     "leave_type": "Forced Leave"
    },
    {
-    "annual_allocation": 16.0,
+    "annual_allocation": 40.0,
     "leave_type": "Annual leave"
    },
    {
@@ -33,7 +33,7 @@
     "leave_type": "Sick Leave"
    }
   ],
-  "modified": "2026-11-10 10:25:00.000000",
+  "modified": "2026-11-02 08:36:19.447204",
   "name": "HR-LPOL-2026-00005",
   "title": "Employee Leave Policy"
  }

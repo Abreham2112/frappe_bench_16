@@ -1,0 +1,75 @@
+/* Anbesa Bank HRMS - Corporate Workspace & Desk Polish */
+
+/* 1. Dynamic Auto-pack for Workspace Shortcuts & Blocks */
+/* Collapses any EditorJS block where permissions hide the inner widget, so visible shortcuts pack tightly without empty gaps */
+.codex-editor__redactor .ce-block:not(:has(.widget, .custom-block-wrapper, .ce-header, .spacer, .ce-paragraph)) {
+  display: none !important;
+}
+
+.codex-editor__redactor .ce-block:has([style*="display: none"]),
+.codex-editor__redactor .ce-block:has(.shortcut-widget-box.hidden) {
+  display: none !important;
+}
+
+/* 2. Workspace Shortcuts Corporate Polish */
+.shortcut-widget-box {
+  border-radius: 8px !important;
+  border: 1px solid rgba(240, 205, 110, 0.28) !important;
+  background: var(--card-bg, #ffffff) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.shortcut-widget-box:hover {
+  border-color: #F0CD6E !important;
+  box-shadow: 0 4px 14px rgba(240, 205, 110, 0.2) !important;
+  transform: translateY(-2px) !important;
+}
+
+.shortcut-widget-box .indicator-pill {
+  background: rgba(240, 205, 110, 0.18) !important;
+  color: #B58B1E !important;
+  font-weight: 700 !important;
+}
+
+/* 3. Banking Master Cards Polish */
+.links-widget-box {
+  border-radius: 10px !important;
+  border: 1px solid rgba(240, 205, 110, 0.22) !important;
+  background: var(--card-bg, #ffffff) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.2s ease !important;
+}
+
+.links-widget-box:hover {
+  border-color: rgba(240, 205, 110, 0.5) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+.links-widget-box .widget-head {
+  border-bottom: 1px solid rgba(240, 205, 110, 0.18) !important;
+  padding: 12px 16px !important;
+}
+
+.links-widget-box .widget-head .widget-title {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+}
+
+.links-widget-box .link-item {
+  padding: 7px 12px !important;
+  border-radius: 6px !important;
+  transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+.links-widget-box .link-item:hover {
+  background: rgba(240, 205, 110, 0.1) !important;
+  color: #B58B1E !important;
+}
+
+/* 4. Section Headers */
+.ce-header b {
+  color: #F0CD6E !important;
+  letter-spacing: 0.5px !important;
+}
