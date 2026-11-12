@@ -42,8 +42,8 @@ def get_employee_hierarchy(employee_id=None):
     superiors = []
     visited = {target_emp_id}
     cur_supervisor = emp.get("reports_to")
-
-    while cur_supervisor and cur_supervisor not in visited and len(superiors) < 5:
+    max_superiors = 5 if is_hr else 1
+    while cur_supervisor and cur_supervisor not in visited and len(superiors) < max_superiors:
         visited.add(cur_supervisor)
         sup = frappe.db.get_value("Employee", cur_supervisor, fields, as_dict=True)
         if sup:
@@ -368,4 +368,89 @@ def get_apps():
             "route": target_route,
         }
     ]
+
+
+@frappe.whitelist()
+def get_hr_cockpit_data():
+    """
+    Self-Assembling, Permission-Aware Backend for Anbesa HR Operations:
+    Returns metrics and queues dynamically based on what the logged-in user can actually access.
+    """
+    user = frappe.session.user
+    today = nowdate()
+
+    can_employees = frappe.has_permission("Employee", "read", user=user)
+    can_leaves = frappe.has_permission("Leave Application", "read", user=user)
+    can_payroll = frappe.has_permission("Payroll Entry", "read", user=user) or frappe.has_permission("Salary Structure Assignment", "read", user=user)
+
+    data = {
+        "can_employees": can_employees,
+        "can_leaves": can_leaves,
+        "can_payroll": can_payroll,
+        "employees": {},
+        "leaves": {},
+        "payroll": {}
+    }
+
+    # 1. Workforce Master Data
+    if can_employees:
+        data["employees"] = {
+            "active_staff": frappe.db.count("Employee", filters={"status": "Active"}),
+            "branches_count": frappe.db.count("Branch") or 1,
+        }
+
+    # 2. Leave Operations Data
+    if can_leaves:
+        pending_leaves = frappe.get_all(
+            "Leave Application",
+            filters={"status": "Open", "docstatus": 0},
+            fields=["name", "employee", "employee_name", "leave_type", "from_date", "to_date", "total_leave_days"],
+            order_by="creation desc",
+            limit=8
+        )
+        for pl in pending_leaves:
+            pl["formatted_period"] = f"{format_date(pl.from_date, 'MMM dd')} - {format_date(pl.to_date, 'MMM dd')}"
+
+        on_leave_today_count = frappe.db.sql("""
+            SELECT COUNT(name) as count
+            FROM `tabLeave Application`
+            WHERE status = 'Approved' AND docstatus = 1
+            AND %s BETWEEN from_date AND to_date
+        """, (today,))[0][0] or 0
+
+        next_holiday = frappe.db.sql("""
+            SELECT description, holiday_date, DATEDIFF(holiday_date, %s) as days_away
+            FROM `tabHoliday`
+            WHERE holiday_date >= %s
+            ORDER BY holiday_date ASC
+            LIMIT 1
+        """, (today, today), as_dict=True)
+
+        data["leaves"] = {
+            "pending_count": frappe.db.count("Leave Application", filters={"status": "Open", "docstatus": 0}),
+            "pending_list": pending_leaves,
+            "on_leave_today": on_leave_today_count,
+            "next_holiday": {
+                "name": next_holiday[0].description if next_holiday else "Bank Holiday",
+                "date": format_date(next_holiday[0].holiday_date, "medium") if next_holiday else "--",
+                "days_away": next_holiday[0].days_away if next_holiday else 0
+            }
+        }
+
+    # 3. Payroll Operations Data
+    if can_payroll:
+        latest_payroll = frappe.get_all(
+            "Payroll Entry",
+            fields=["name", "start_date", "end_date", "status", "docstatus"],
+            order_by="creation desc",
+            limit=1
+        )
+        data["payroll"] = {
+            "status": latest_payroll[0].status if latest_payroll else "Ready",
+            "pending_assignments": frappe.db.count("Salary Structure Assignment", filters={"docstatus": 0}),
+            "active_structures": frappe.db.count("Salary Structure", filters={"is_active": "Yes", "docstatus": 1})
+        }
+
+    return data
+
 
