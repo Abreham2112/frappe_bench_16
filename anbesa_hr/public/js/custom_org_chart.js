@@ -13,9 +13,15 @@
 
 		// Security Check: Only HR / System Manager can access the global org chart
 		let is_hr =
-			frappe.user_roles.includes("HR User") ||
-			frappe.user_roles.includes("HR Manager") ||
-			frappe.user_roles.includes("System Manager");
+			frappe.user.has_role &&
+			frappe.user.has_role([
+				"HR Leave Officer",
+				"HR Payroll Officer",
+				"HR Employee Officer",
+				"HR User",
+				"HR Manager",
+				"System Manager",
+			]);
 
 		if (!is_hr) {
 			frappe.msgprint({

@@ -42,7 +42,7 @@ app_include_css = "/assets/anbesa_hr/css/anbesa_hr.css"
 page_js = {"organizational-chart" : "public/js/custom_org_chart.js"}
 
 # include js in doctype views
-doctype_js = {"User" : "public/js/user.js"}
+# doctype_js = {"User" : "public/js/user.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -62,6 +62,8 @@ doctype_js = {"User" : "public/js/user.js"}
 role_home_page = {
     "System Manager": "app/anbesa-hr",
     "HR Manager": "app/anbesa-hr",
+    "HR Leave Officer": "app/hr-leave-workspace",
+    "HR Payroll Officer": "app/hr-payroll-workspace",
     "HR User": "app/anbesa-hr",
     "Leave Approver": "app/manager-self-service",
     "Expense Approver": "app/manager-self-service",
@@ -158,17 +160,17 @@ after_migrate = "anbesa_hr.setup.bootstrap_anbesa_bank"
 # 	}
 # } 
 
-doc_events = {
-    "User": {
-        "validate": "anbesa_hr.user_events.sync_user_module_profile"
-    },
-    "Module Profile": {
-        "on_update": "anbesa_hr.user_events.sync_users_on_module_profile_change"
-    },
-    "Role Profile": {
-        "on_update": "anbesa_hr.user_events.sync_users_on_role_profile_change"
-    }
-}
+# doc_events = {
+#     "User": {
+#         "validate": "anbesa_hr.user_events.sync_user_module_profile"
+#     },
+#     "Module Profile": {
+#         "on_update": "anbesa_hr.user_events.sync_users_on_module_profile_change"
+#     },
+#     "Role Profile": {
+#         "on_update": "anbesa_hr.user_events.sync_users_on_role_profile_change"
+#     }
+# }
 # Scheduled Tasks
 # ---------------
 
@@ -271,6 +273,8 @@ override_whitelisted_methods = {
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+extend_bootinfo = "anbesa_hr.boot.boot_session"
+
 fixtures = [
     # 1. Automatically export ALL Salary Components (no manual name filters!)
     "Salary Component",
@@ -299,7 +303,12 @@ fixtures = [
     {
         "dt": "Custom DocPerm",
         "filters": [
-            ["parent", "in", ["Salary Structure Assignment", "Payroll Entry", "Employee", "Leave Application", "Leave Allocation", "Attendance", "Expense Claim"]]
+            ["parent", "in", [
+                "Salary Structure Assignment", "Payroll Entry", "Employee",
+                "Leave Application", "Leave Allocation", "Attendance", "Expense Claim",
+                "Attendance Request", "Compensatory Leave Request", "Leave Ledger Entry",
+                "Salary Slip", "Salary Scale", "Salary Structure", "Salary Component"
+            ]]
         ]
     },
     {
@@ -317,13 +326,20 @@ fixtures = [
     {
         "dt": "Role",
         "filters": [
-            ["name", "in", ["Employee Self Service", "Internal Auditor"]]
+            ["name", "in", [
+                "Employee Self Service", "Internal Auditor",
+                "HR Leave Officer", "HR Payroll Officer", "HR Employee Officer",
+                "HR Reporting Officer", "HR Administrator"
+            ]]
         ]
     },
     {
         "dt": "Role Profile",
         "filters": [
-            ["name", "in", ["ESS Profile", "MSS Profile", "HR Profile", "Auditor Profile"]]
+            ["name", "in", [
+                "ESS Profile", "MSS Profile", "HR Profile", "Auditor Profile",
+                "HR Leave Officer Profile", "HR Payroll Officer Profile"
+            ]]
         ]
     },
     {
@@ -335,7 +351,10 @@ fixtures = [
     {
         "dt": "Workspace",
         "filters": [
-            ["name", "in", ["Employee Self Service", "Manager Self Service", "Anbesa HR"]]
+            ["name", "in", [
+                "Employee Self Service", "Manager Self Service", "Anbesa HR",
+                "HR Leave Workspace", "HR Payroll Workspace"
+            ]]
         ]
     },
     # Custom fields / UI changes

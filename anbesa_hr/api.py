@@ -16,8 +16,13 @@ def get_employee_hierarchy(employee_id=None):
     """
     user = frappe.session.user
     user_roles = frappe.get_roles(user)
-    is_hr = any(r in user_roles for r in ["HR Manager", "HR User", "System Manager", "Internal Auditor"])
-
+    """ 
+        is_hr = any(r in user_roles for r in ["HR Manager", "HR User", "System Manager", "Internal Auditor"])
+    """
+    is_hr = any(
+        r.startswith("HR ") or r in ("System Manager", "Internal Auditor")
+        for r in user_roles
+    )
     target_emp_id = employee_id
 
     if not is_hr:

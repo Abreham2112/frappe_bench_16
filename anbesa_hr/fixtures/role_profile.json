@@ -76,5 +76,41 @@
     "role": "Employee Self Service"
    }
   ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2026-11-14 11:52:45.945698",
+  "name": "HR Leave Officer Profile",
+  "role_profile": "HR Leave Officer Profile",
+  "roles": [
+   {
+    "role": "HR Leave Officer"
+   },
+   {
+    "role": "Employee Self Service"
+   },
+   {
+    "role": "Employee"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2026-11-14 17:46:29.780325",
+  "name": "HR Payroll Officer Profile",
+  "role_profile": "HR Payroll Officer Profile",
+  "roles": [
+   {
+    "role": "HR Payroll Officer"
+   },
+   {
+    "role": "Employee"
+   },
+   {
+    "role": "Employee Self Service"
+   }
+  ]
  }
 ]
