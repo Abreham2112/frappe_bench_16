@@ -374,3 +374,53 @@ def get_apps():
         }
     ]
 
+
+
+@frappe.whitelist()
+def get_org_chart_children(parent=None, company=None, exclude_node=None):
+    """
+    Enhanced Organization Chart Endpoint for Anbesa Bank.
+    Grants seamless hierarchy rendering for all banking HR roles by ignoring employee master user permissions.
+    """
+    from hrms.hr.page.organizational_chart.organizational_chart import get_connections
+
+    user = frappe.session.user
+    user_roles = frappe.get_roles(user)
+    is_hr = any(
+        r.startswith("HR ") or r in ("System Manager", "Internal Auditor", "HR Manager", "HR User")
+        for r in user_roles
+    )
+
+    filters = [["status", "=", "Active"]]
+    if company and company != "All Companies":
+        filters.append(["company", "=", company])
+
+    if parent and company and parent != company:
+        filters.append(["reports_to", "=", parent])
+    else:
+        filters.append(["reports_to", "=", ""])
+
+    if exclude_node:
+        filters.append(["name", "!=", exclude_node])
+
+    employees = frappe.get_list(
+        "Employee",
+        fields=[
+            "employee_name as name",
+            "name as id",
+            "lft",
+            "rgt",
+            "reports_to",
+            "image",
+            "designation as title",
+        ],
+        filters=filters,
+        order_by="name",
+        ignore_permissions=is_hr,
+    )
+
+    for employee in employees:
+        employee.connections = get_connections(employee.id, employee.lft, employee.rgt)
+        employee.expandable = bool(employee.connections)
+
+    return employees

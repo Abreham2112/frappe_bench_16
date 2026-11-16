@@ -201,7 +201,15 @@ after_migrate = "anbesa_hr.setup.bootstrap_anbesa_bank"
 # ------------------------------
 
 override_whitelisted_methods = {
-    "frappe.apps.get_apps": "anbesa_hr.api.get_apps"
+    "frappe.apps.get_apps": "anbesa_hr.api.get_apps",
+    "hrms.hr.page.organizational_chart.organizational_chart.get_children": "anbesa_hr.api.get_org_chart_children",
+}
+
+doc_events = {
+    "User Permission": {
+        "before_insert": "anbesa_hr.user_events.on_user_permission_update",
+        "before_save": "anbesa_hr.user_events.on_user_permission_update",
+    }
 }
 #
 # each overriding function accepts a `data` argument;

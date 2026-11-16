@@ -1,4 +1,4 @@
-// Custom HR Global Organization Chart Enhancements for Anbesa Bank (Anbesa Bank)
+// Custom HR Global Organization Chart Enhancements for Anbesa Bank
 (function () {
 	let standard_on_page_load = frappe.pages["organizational-chart"]
 		? frappe.pages["organizational-chart"].on_page_load
@@ -12,16 +12,8 @@
 		let page = wrapper.page;
 
 		// Security Check: Only HR / System Manager can access the global org chart
-		let is_hr =
-			frappe.user.has_role &&
-			frappe.user.has_role([
-				"HR Leave Officer",
-				"HR Payroll Officer",
-				"HR Employee Officer",
-				"HR User",
-				"HR Manager",
-				"System Manager",
-			]);
+		let roles = (frappe.boot && frappe.boot.user && frappe.boot.user.roles) || frappe.user_roles || [];
+		let is_hr = roles.some(r => r.startsWith("HR ") || ["System Manager", "Internal Auditor", "HR User", "HR Manager"].includes(r));
 
 		if (!is_hr) {
 			frappe.msgprint({
