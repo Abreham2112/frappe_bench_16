@@ -2,21 +2,26 @@ import frappe
 
 def on_user_permission_update(doc, method=None):
     """
-    Ensure HR personnel are never locked to only their own Employee record across all doctypes.
-    Their employee permission is strictly scoped to 'Salary Slip' so they can view the entire
-    bank employee directory and organization chart while preserving confidential salary privacy.
+    Ensure banking personas have appropriate User Permission scoping so they
+    are never locked to only their own Employee record across all doctypes.
+    - HR Leave Officer: scoped to 'Salary Slip' (cannot see other staff's salary slips,
+      but can view all employees for leave management and org hierarchy).
+    - HR Payroll Officer: scoped to 'Leave Application' (cannot view/manage other staff's leaves,
+      but can view all employees for salary structures, payroll runs, and org hierarchy).
+    - HR Manager / System Manager: unconstrained bank-wide governance.
     """
     if doc.allow == "Employee" and doc.apply_to_all_doctypes == 1:
-        hr_roles = [
-            "HR Leave Officer",
-            "HR Payroll Officer",
-            "HR Employee Officer",
-            "HR Reporting Officer",
-            "HR Administrator",
-            "HR Manager",
-            "HR User"
-        ]
         user_roles = frappe.get_roles(doc.user)
-        if any(r in user_roles or r.startswith("HR ") for r in user_roles):
+
+        if "HR Manager" in user_roles or "System Manager" in user_roles or "Administrator" in user_roles:
+            doc.apply_to_all_doctypes = 0
+            doc.applicable_for = None
+        elif "HR Leave Officer" in user_roles:
+            doc.apply_to_all_doctypes = 0
+            doc.applicable_for = "Salary Slip"
+        elif "HR Payroll Officer" in user_roles:
+            doc.apply_to_all_doctypes = 0
+            doc.applicable_for = "Leave Application"
+        elif any(r.startswith("HR ") for r in user_roles):
             doc.apply_to_all_doctypes = 0
             doc.applicable_for = "Salary Slip"

@@ -15,10 +15,13 @@ def bootstrap_anbesa_bank():
         # 2. Ensure 'Anbesa HR' Workspace is published, prioritized, and formatted
         _ensure_anbesa_workspace()
 
-        # 3. Configure Administrator Default Workspace
+        # 3. Ensure Persona Workspaces (HR Leave & HR Payroll Workspaces)
+        _ensure_hr_workspaces()
+
+        # 4. Configure Administrator Default Workspace
         _configure_workspace_and_sidebar()
 
-        # 4. Enforce RBAC on Organizational Chart (Page access)
+        # 5. Enforce RBAC on Organizational Chart (Page access)
         _ensure_org_chart_rbac()
 
         frappe.db.commit()
@@ -57,8 +60,7 @@ def _ensure_anbesa_workspace():
         ws.title = "Anbesa HR"
 
         allowed_roles = [
-            "HR Manager", "HR User", "System Manager", 
-            "HR Leave Officer", "HR Payroll Officer", "HR Employee Officer"
+            "HR Manager", "System Manager"
         ]
         ws.set("roles", [])
         for r in allowed_roles:
@@ -77,6 +79,31 @@ def _ensure_anbesa_workspace():
         except Exception:
             pass
 
+        ws.save(ignore_permissions=True)
+
+def _ensure_hr_workspaces():
+    """
+    Ensures HR Leave Workspace and HR Payroll Workspace are properly configured
+    and restricted to their corresponding banking personas.
+    """
+    # HR Leave Workspace
+    if frappe.db.exists("Workspace", "HR Leave Workspace"):
+        ws = frappe.get_doc("Workspace", "HR Leave Workspace")
+        ws.public = 1
+        ws.is_hidden = 0
+        ws.set("roles", [])
+        for r in ["HR Leave Officer", "HR Manager", "System Manager"]:
+            ws.append("roles", {"role": r})
+        ws.save(ignore_permissions=True)
+
+    # HR Payroll Workspace
+    if frappe.db.exists("Workspace", "HR Payroll Workspace"):
+        ws = frappe.get_doc("Workspace", "HR Payroll Workspace")
+        ws.public = 1
+        ws.is_hidden = 0
+        ws.set("roles", [])
+        for r in ["HR Payroll Officer", "HR Manager", "System Manager"]:
+            ws.append("roles", {"role": r})
         ws.save(ignore_permissions=True)
 
 def _configure_workspace_and_sidebar():

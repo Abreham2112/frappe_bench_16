@@ -358,8 +358,12 @@ def get_apps():
     """
     user_roles = frappe.get_roles()
 
-    if any(r in user_roles for r in ["HR User", "HR Manager", "System Manager"]):
+    if any(r in user_roles for r in ["HR Manager", "System Manager"]):
         target_route = "/app/anbesa-hr"
+    elif "HR Payroll Officer" in user_roles:
+        target_route = "/app/hr-payroll-workspace"
+    elif "HR Leave Officer" in user_roles:
+        target_route = "/app/hr-leave-workspace"
     elif any(r in user_roles for r in ["Leave Approver", "Expense Approver"]):
         target_route = "/app/manager-self-service"
     else:
@@ -395,7 +399,7 @@ def get_org_chart_children(parent=None, company=None, exclude_node=None):
     if company and company != "All Companies":
         filters.append(["company", "=", company])
 
-    if parent and company and parent != company:
+    if parent and parent != company:
         filters.append(["reports_to", "=", parent])
     else:
         filters.append(["reports_to", "=", ""])

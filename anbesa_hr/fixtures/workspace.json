@@ -41,7 +41,7 @@
     "hidden": 0,
     "icon": null,
     "is_query_report": 0,
-    "label": "Employee Registry (የሰራተኛ ማህደር)",
+    "label": "Employee Registry (\u12e8\u1230\u122b\u1270\u129b \u121b\u1205\u12f0\u122d)",
     "link_count": 0,
     "link_to": "Employee",
     "link_type": "DocType",
@@ -290,19 +290,7 @@
     "role": "HR Manager"
    },
    {
-    "role": "HR User"
-   },
-   {
     "role": "System Manager"
-   },
-   {
-    "role": "HR Leave Officer"
-   },
-   {
-    "role": "HR Payroll Officer"
-   },
-   {
-    "role": "HR Employee Officer"
    }
   ],
   "sequence_id": 0.1,
