@@ -15,7 +15,7 @@ def bootstrap_anbesa_bank():
         # 2. Ensure 'Anbesa HR' Workspace is published, prioritized, and formatted
         _ensure_anbesa_workspace()
 
-        # 3. Configure Administrator Default Workspace & Pin to Sidebar
+        # 3. Configure Administrator Default Workspace
         _configure_workspace_and_sidebar()
 
         # 4. Enforce RBAC on Organizational Chart (Page access)
@@ -40,10 +40,14 @@ def _ensure_hero_banner():
                     doc = frappe.get_doc(b)
                     doc.insert(ignore_permissions=True)
                 else:
-                    # Sync HTML content from fixtures
                     frappe.db.set_value("Custom HTML Block", name, "html", b.get("html"))
 
 def _ensure_anbesa_workspace():
+    # 1. Purge any UI customization override that wipes roles
+    if frappe.db.exists("Custom Workspace", "Anbesa HR"):
+        frappe.delete_doc("Custom Workspace", "Anbesa HR", ignore_permissions=True)
+
+    # 2. Lock base workspace to HR and Admins only
     banner_name = "Anbesa Slogan Hero Banner"
     if frappe.db.exists("Workspace", "Anbesa HR"):
         ws = frappe.get_doc("Workspace", "Anbesa HR")
@@ -51,7 +55,15 @@ def _ensure_anbesa_workspace():
         ws.is_hidden = 0
         ws.sequence_id = 0.1
         ws.title = "Anbesa HR"
-        
+
+        allowed_roles = [
+            "HR Manager", "HR User", "System Manager", 
+            "HR Leave Officer", "HR Payroll Officer", "HR Employee Officer"
+        ]
+        ws.set("roles", [])
+        for r in allowed_roles:
+            ws.append("roles", {"role": r})
+
         # Ensure Hero Banner is the first block in content
         try:
             content_blocks = json.loads(ws.content or "[]")
@@ -72,15 +84,7 @@ def _configure_workspace_and_sidebar():
     if frappe.db.exists("User", "Administrator"):
         frappe.db.set_value("User", "Administrator", "default_workspace", "Anbesa HR", update_modified=False)
 
-    # In Frappe v16, invoke workspace add_to_sidebar to register it
-    try:
-        from frappe.desk.doctype.workspace.workspace import add_to_sidebar
-        ws_doc = frappe.get_doc("Workspace", "Anbesa HR")
-        add_to_sidebar(ws_doc)
-    except Exception:
-        pass
-
-def _ensure_org_chssart_rbac():
+def _ensure_org_chart_rbac():
     """
     Enforces Enterprise RBAC on Organizational Chart:
     Restricts the global 'organizational-chart' Page in MariaDB strictly to HR & System Manager.
@@ -88,41 +92,11 @@ def _ensure_org_chssart_rbac():
     """
     if frappe.db.exists("Page", "organizational-chart"):
         page = frappe.get_doc("Page", "organizational-chart")
-        allowed_roles = ["HR Manager", "HR User", "System Manager", "Internal Auditor"]
+        allowed_roles = [
+            "HR Manager", "HR User", "System Manager", "Internal Auditor",
+            "HR Leave Officer", "HR Payroll Officer", "HR Employee Officer"
+        ]
         page.set("roles", [])
         for role in allowed_roles:
             page.append("roles", {"role": role})
         page.save(ignore_permissions=True)
-def _ensure_anbesa_workspace():
-    # 1. Purge any UI customization override that wipes roles
-    if frappe.db.exists("Custom Workspace", "Anbesa HR"):
-        frappe.delete_doc("Custom Workspace", "Anbesa HR", ignore_permissions=True)
-
-    # 2. Lock base workspace to HR and Admins only
-    banner_name = "Anbesa Slogan Hero Banner"
-    if frappe.db.exists("Workspace", "Anbesa HR"):
-        ws = frappe.get_doc("Workspace", "Anbesa HR")
-        ws.public = 1
-        ws.is_hidden = 0
-        ws.sequence_id = 0.1
-        ws.title = "Anbesa HR"
-
-        allowed_roles = ["HR Manager", "HR User", "System Manager"]
-        ws.set("roles", [])
-        for r in allowed_roles:
-            ws.append("roles", {"role": r})
-
-        # Ensure Hero Banner is the first block in content
-        try:
-            content_blocks = json.loads(ws.content or "[]")
-            if not any(b.get("data", {}).get("custom_block_name") == banner_name for b in content_blocks):
-                content_blocks.insert(0, {
-                    "type": "custom_block",
-                    "data": {"custom_block_name": banner_name, "col": 12}
-                })
-                ws.content = json.dumps(content_blocks)
-                ws.custom_blocks = [{"custom_block_name": banner_name}]
-        except Exception:
-            pass
-
-        ws.save(ignore_permissions=True)

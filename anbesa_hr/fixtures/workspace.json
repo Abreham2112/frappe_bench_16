@@ -276,7 +276,7 @@
     "type": "Link"
    }
   ],
-  "modified": "2026-11-14 11:48:53.396593",
+  "modified": "2026-11-16 09:46:39.994956",
   "module": "anbesa_hr",
   "module_onboarding": null,
   "name": "Anbesa HR",
@@ -287,16 +287,25 @@
   "restrict_to_domain": null,
   "roles": [
    {
-    "role": "HR User"
-   },
-   {
     "role": "HR Manager"
    },
    {
+    "role": "HR User"
+   },
+   {
     "role": "System Manager"
+   },
+   {
+    "role": "HR Leave Officer"
+   },
+   {
+    "role": "HR Payroll Officer"
+   },
+   {
+    "role": "HR Employee Officer"
    }
   ],
-  "sequence_id": 0.5,
+  "sequence_id": 0.1,
   "shortcuts": [
    {
     "color": "Blue",
