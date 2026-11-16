@@ -83,28 +83,40 @@ def _ensure_anbesa_workspace():
 
 def _ensure_hr_workspaces():
     """
-    Ensures HR Leave Workspace and HR Payroll Workspace are properly configured
-    and restricted to their corresponding banking personas.
+    Ensures HR Leave Workspace and HR Payroll Workspace are properly configured,
+    non-standard (module=anbesa_hr, standard=0 to prevent orphan deletion during migrate),
+    and strictly restricted to their designated personas.
     """
-    # HR Leave Workspace
-    if frappe.db.exists("Workspace", "HR Leave Workspace"):
-        ws = frappe.get_doc("Workspace", "HR Leave Workspace")
-        ws.public = 1
-        ws.is_hidden = 0
-        ws.set("roles", [])
-        for r in ["HR Leave Officer", "HR Manager", "System Manager"]:
-            ws.append("roles", {"role": r})
-        ws.save(ignore_permissions=True)
-
-    # HR Payroll Workspace
-    if frappe.db.exists("Workspace", "HR Payroll Workspace"):
-        ws = frappe.get_doc("Workspace", "HR Payroll Workspace")
-        ws.public = 1
-        ws.is_hidden = 0
-        ws.set("roles", [])
-        for r in ["HR Payroll Officer", "HR Manager", "System Manager"]:
-            ws.append("roles", {"role": r})
-        ws.save(ignore_permissions=True)
+    fixtures_path = frappe.get_app_path("anbesa_hr", "fixtures", "workspace.json")
+    if os.path.exists(fixtures_path):
+        with open(fixtures_path, "r", encoding="utf-8") as f:
+            workspaces = json.load(f)
+        for ws_data in workspaces:
+            name = ws_data.get("name")
+            if name in ["HR Leave Workspace", "HR Payroll Workspace"]:
+                target_roles = (
+                    ["HR Leave Officer", "HR Manager", "System Manager"]
+                    if name == "HR Leave Workspace"
+                    else ["HR Payroll Officer", "HR Manager", "System Manager"]
+                )
+                if not frappe.db.exists("Workspace", name):
+                    ws_data["module"] = "anbesa_hr"
+                    ws_data["standard"] = 0
+                    ws_data["public"] = 1
+                    ws_data["is_hidden"] = 0
+                    ws_data["roles"] = [{"role": r} for r in target_roles]
+                    doc = frappe.get_doc(ws_data)
+                    doc.insert(ignore_permissions=True)
+                else:
+                    doc = frappe.get_doc("Workspace", name)
+                    doc.module = "anbesa_hr"
+                    doc.standard = 0
+                    doc.public = 1
+                    doc.is_hidden = 0
+                    doc.set("roles", [])
+                    for r in target_roles:
+                        doc.append("roles", {"role": r})
+                    doc.save(ignore_permissions=True)
 
 def _configure_workspace_and_sidebar():
     # Set Administrator default workspace

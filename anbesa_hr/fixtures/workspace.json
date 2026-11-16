@@ -737,7 +737,7 @@
    }
   ],
   "modified": "2026-11-14 16:07:09.216664",
-  "module": "HR",
+  "module": "anbesa_hr",
   "module_onboarding": null,
   "name": "HR Leave Workspace",
   "number_cards": [],
@@ -748,6 +748,12 @@
   "roles": [
    {
     "role": "HR Leave Officer"
+   },
+   {
+    "role": "HR Manager"
+   },
+   {
+    "role": "System Manager"
    }
   ],
   "sequence_id": 1.0,
@@ -795,7 +801,7 @@
     "url": null
    }
   ],
-  "standard": 1,
+  "standard": 0,
   "title": "HR Leave Workspace",
   "type": "Workspace"
  },
@@ -1028,6 +1034,12 @@
   "roles": [
    {
     "role": "HR Payroll Officer"
+   },
+   {
+    "role": "HR Manager"
+   },
+   {
+    "role": "System Manager"
    }
   ],
   "sequence_id": 57.0,
