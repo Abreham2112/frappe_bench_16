@@ -359,15 +359,15 @@ def get_apps():
     user_roles = frappe.get_roles()
 
     if any(r in user_roles for r in ["HR Manager", "System Manager"]):
-        target_route = "/app/anbesa-hr"
+        target_route = "/desk/anbesa-hr"
     elif "HR Payroll Officer" in user_roles:
-        target_route = "/app/hr-payroll-workspace"
+        target_route = "/desk/hr-payroll-workspace"
     elif "HR Leave Officer" in user_roles:
-        target_route = "/app/hr-leave-workspace"
+        target_route = "/desk/hr-leave-workspace"
     elif any(r in user_roles for r in ["Leave Approver", "Expense Approver"]):
-        target_route = "/app/manager-self-service"
+        target_route = "/desk/manager-self-service"
     else:
-        target_route = "/app/employee-self-service"
+        target_route = "/desk/employee-self-service"
 
     return [
         {

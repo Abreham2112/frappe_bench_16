@@ -16,7 +16,7 @@ add_to_apps_screen = [
         "name": "anbesa_hr",
         "logo": "/assets/anbesa_hr/logo/Main-Logo-scaled.png",
         "title": "Anbesa HRMS",
-        "route": "/app/employee-self-service",
+        "route": "/desk/employee-self-service",
     }
 ]
 
@@ -60,16 +60,21 @@ page_js = {"organizational-chart" : "public/js/custom_org_chart.js"}
 
 # website user home page (by Role)
 role_home_page = {
-    "System Manager": "app/anbesa-hr",
-    "HR Manager": "app/anbesa-hr",
-    "HR Leave Officer": "app/hr-leave-workspace",
-    "HR Payroll Officer": "app/hr-payroll-workspace",
-    "HR User": "app/anbesa-hr",
-    "Leave Approver": "app/manager-self-service",
-    "Expense Approver": "app/manager-self-service",
-    "Employee Self Service": "app/employee-self-service",
-    "Employee": "app/employee-self-service",
+    "System Manager": "desk/anbesa-hr",
+    "HR Manager": "desk/anbesa-hr",
+    "HR Leave Officer": "desk/hr-leave-workspace",
+    "HR Payroll Officer": "desk/hr-payroll-workspace",
+    "HR User": "desk/anbesa-hr",
+    "Leave Approver": "desk/manager-self-service",
+    "Expense Approver": "desk/manager-self-service",
+    "Employee Self Service": "desk/employee-self-service",
+    "Employee": "desk/employee-self-service",
 }
+
+website_redirects = [
+    {"source": r"/app/(.*)", "target": r"/desk/\1"},
+    {"source": r"/app$", "target": r"/desk"},
+]
 
 # Generators
 # ----------
